@@ -43,7 +43,8 @@ TEXT ·InvSqrt(SB), NOSPLIT, $0
 
 loop:
 	MOVAPS X2, X1
-	SQRTPS (SI), X0
+	MOVUPS (SI), X0 // it does not have to be aligned, unlike the operand of SQRTPS
+	SQRTPS X0, X0
 	DIVPS  X0, X1
 	MOVUPS X1, (SI)
 
