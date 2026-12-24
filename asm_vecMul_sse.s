@@ -16,25 +16,25 @@ TEXT ·mulAsm(SB), NOSPLIT, $0
 
 loop:
 	// a[0]
-	MOVAPS (SI), X0
-	MOVAPS (DI), X1
+	MOVUPS (SI), X0
+	MOVUPS (DI), X1
 	MULPS  X0, X1
-	MOVAPS X1, (SI)
+	MOVUPS X1, (SI)
 
-	MOVAPS 16(SI), X2
-	MOVAPS 16(DI), X3
+	MOVUPS 16(SI), X2
+	MOVUPS 16(DI), X3
 	MULPS  X2, X3
-	MOVAPS X3, 16(SI)
+	MOVUPS X3, 16(SI)
 
-	MOVAPS 32(SI), X4
-	MOVAPS 32(DI), X5
+	MOVUPS 32(SI), X4
+	MOVUPS 32(DI), X5
 	MULPS  X4, X5
-	MOVAPS X5, 32(SI)
+	MOVUPS X5, 32(SI)
 
-	MOVAPS 48(SI), X6
-	MOVAPS 48(DI), X7
+	MOVUPS 48(SI), X6
+	MOVUPS 48(DI), X7
 	MULPS  X6, X7
-	MOVAPS X7, 48(SI)
+	MOVUPS X7, 48(SI)
 
 	// update pointers. 4 registers, 4 elements at once, each element is 4 bytes
 	ADDQ $64, SI
