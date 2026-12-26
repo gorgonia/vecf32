@@ -70,12 +70,7 @@ func IncrMod(a, b, incr []float32) {
 
 // Scale multiplies all values in the slice by the scalar and then increments the incr slice
 // 		incr += a̅ * s
-func IncrScale(a []float32, s float32, incr []float32) {
-	incr = incr[:len(a)]
-	for i, v := range a {
-		incr[i] += v * s
-	}
-}
+func IncrScale(a []float32, s float32, incr []float32) { incrScale(a, s, incr[:len(a)]) }
 
 // IncrScaleInv divides all values in the slice by the scalar and then increments the incr slice
 // 		incr += a̅ / s

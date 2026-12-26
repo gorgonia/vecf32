@@ -31,11 +31,7 @@ func Mod(a, b []float32) {
 
 // Scale multiplies all values in the slice by the scalar. It performs elementwise
 // 		a̅ * s
-func Scale(a []float32, s float32) {
-	for i, v := range a {
-		a[i] = v * s
-	}
-}
+func Scale(a []float32, s float32) { scale(a, s) }
 
 // ScaleInv divides all values in the slice by the scalar. It performs elementwise
 // 		a̅ / s
