@@ -29,19 +29,16 @@ func IncrMul(a, b, incr []float32) {
 	}
 }
 
+// IncrDiv performs a̅ ÷ b̅, then adds it to incr. The result of a division by zero is ±Inf, or NaN for 0 ÷ 0
 func IncrDiv(a, b, incr []float32) {
 	b = b[:len(a)]
 	incr = incr[:len(a)]
 	for i, v := range a {
-		if b[i] == 0 {
-			incr[i] = math32.Inf(0)
-			continue
-		}
 		incr[i] += v / b[i]
 	}
 }
 
-// IncrDiv performs a̅ ÷ b̅. then adds it to incr
+// IncrPow performs a̅ ^ b̅ elementwise, then adds it to incr
 func IncrPow(a, b, incr []float32) {
 	b = b[:len(a)]
 	incr = incr[:len(a)]

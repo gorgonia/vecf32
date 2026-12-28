@@ -29,7 +29,7 @@ func Mul(a, b []float32) {
 }
 func mulAsm(a, b []float32)
 
-// Div performs a̅ ÷ b̅. a̅ will be clobbered
+// Div performs a̅ ÷ b̅. a̅ will be clobbered. The result of a division by zero is ±Inf, or NaN for 0 ÷ 0
 func Div(a, b []float32) {
 	if len(a) != len(b) {
 		panic("vectors must be the same length")

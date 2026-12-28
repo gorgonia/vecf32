@@ -28,15 +28,10 @@ func Mul(a, b []float32) {
 	}
 }
 
-// Div performs a̅ ÷ b̅. a̅ will be clobbered
+// Div performs a̅ ÷ b̅. a̅ will be clobbered. The result of a division by zero is ±Inf, or NaN for 0 ÷ 0
 func Div(a, b []float32) {
 	b = b[:len(a)]
 	for i, v := range a {
-		if b[i] == 0 {
-			a[i] = math32.Inf(0)
-			continue
-		}
-
 		a[i] = v / b[i]
 	}
 }

@@ -2,14 +2,6 @@
 
 package vecf32
 
-/*
-
-IMPORTANT NOTE:
-
-Currently Div does not handle division by zero correctly. It returns a NaN instead of +Inf
-
-*/
-
 import (
 	"testing"
 	"unsafe"
